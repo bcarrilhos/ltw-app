@@ -28,6 +28,19 @@
             <ul id="taskList" class="task-list">
             </ul>
         </main>
+
+        <!-- Modal de Edição -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <h2>Editar Tarefa</h2>
+                <input type="text" id="editTaskInput" placeholder="Título da tarefa">
+                <input type="date" id="editTaskDate">
+                <div class="modal-actions">
+                    <button id="saveEditBtn" class="save-btn">Salvar</button>
+                    <button id="cancelEditBtn" class="cancel-btn">Cancelar</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="js/app.js"></script>

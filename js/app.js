@@ -99,18 +99,45 @@
         const task = tasks.find(t => t.id === id);
         if (!task) return;
 
-        const newTitle = prompt('Editar tarefa:', task.title);
-        if (newTitle === null) return;
+        const modal = document.getElementById('editModal');
+        const editInput = document.getElementById('editTaskInput');
+        const editDate = document.getElementById('editTaskDate');
+        const saveBtn = document.getElementById('saveEditBtn');
+        const cancelBtn = document.getElementById('cancelEditBtn');
 
-        const newTitleTrimmed = newTitle.trim();
-        if (!newTitleTrimmed) {
-            alert('Título não pode ser vazio');
-            return;
+        editInput.value = task.title;
+        editDate.value = task.date || '';
+        modal.classList.add('active');
+        editInput.focus();
+
+        function closeModal() {
+            modal.classList.remove('active');
+            saveBtn.removeEventListener('click', handleSave);
+            cancelBtn.removeEventListener('click', closeModal);
         }
 
-        task.title = newTitleTrimmed;
-        saveTasks();
-        renderTasks();
+        function handleSave() {
+            const newTitle = editInput.value.trim();
+            const newDate = editDate.value;
+
+            if (!newTitle) {
+                alert('Título não pode ser vazio');
+                return;
+            }
+
+            task.title = newTitle;
+            task.date = newDate;
+            saveTasks();
+            renderTasks();
+            closeModal();
+        }
+
+        saveBtn.addEventListener('click', handleSave);
+        cancelBtn.addEventListener('click', closeModal);
+        
+        editInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSave();
+        });
     }
 
     function getFilteredTasks() {
